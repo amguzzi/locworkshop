@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Start a Program — A Reference Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#E9E0CC;
+    --paper-deep:#DED2B8;
+    --card:#F1EAD8;
+    --ink:#2A251E;
+    --ink-soft:#5A5142;
+    --green:#21382C;
+    --green-line:#3A5442;
+    --stamp:#9C3A2C;
+    --brass:#8F7433;
+    --rule:#B8A87F;
+    --display:"Libre Caslon Display",Georgia,serif;
+    --body:"Newsreader",Georgia,serif;
+    --mono:"Courier Prime","Courier New",monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background-color:var(--paper);
+    background-image:
+      radial-gradient(circle at 50% 0,rgba(0,0,0,.03),transparent 60%),
+      repeating-linear-gradient(0deg,transparent 0 27px,rgba(42,37,30,.025) 27px 28px);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:19px;
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 24px;}
+
+  /* ---------- Masthead ---------- */
+  .masthead{
+    background:var(--green);
+    color:var(--paper);
+    position:relative;
+    overflow:hidden;
+    border-bottom:5px double var(--brass);
+  }
+  .masthead .wrap{padding:56px 24px 44px;position:relative;z-index:2;}
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:13px;
+    letter-spacing:.32em;
+    text-transform:uppercase;
+    color:var(--brass);
+    margin:0 0 22px;
+  }
+  .masthead h1{
+    font-family:var(--display);
+    font-weight:400;
+    font-size:clamp(44px,9vw,88px);
+    line-height:.98;
+    margin:0;
+    color:var(--paper);
+    letter-spacing:.005em;
+  }
+  .deck{
+    font-family:var(--body);
+    font-style:italic;
+    font-size:clamp(19px,2.6vw,24px);
+    max-width:34ch;
+    margin:24px 0 0;
+    color:#DCD2BC;
+  }
+  .cabinet{
+    position:absolute;
+    right:-30px;bottom:-24px;
+    width:min(340px,42vw);
+    color:var(--green-line);
+    opacity:.9;
+    z-index:1;
+    pointer-events:none;
+  }
+  .cabinet .pull,.cabinet .slot{color:var(--brass);}
+
+  .stamp{
+    position:absolute;
+    top:34px;right:26px;
+    z-index:3;
+    border:2.5px solid var(--stamp);
+    color:var(--stamp);
+    font-family:var(--mono);
+    font-weight:700;
+    font-size:12px;
+    letter-spacing:.18em;
+    padding:7px 12px 5px;
+    transform:rotate(-8deg);
+    text-align:center;
+    line-height:1.4;
+    opacity:.88;
+    box-shadow:inset 0 0 0 4px rgba(156,58,44,.12);
+    border-radius:3px;
+  }
+  .stamp span{display:block;font-size:15px;letter-spacing:.24em;}
+
+  /* ---------- Contents ---------- */
+  .contents{padding:52px 0 8px;}
+  .plate{
+    display:inline-flex;align-items:baseline;gap:14px;
+    border:1.5px solid var(--brass);
+    background:var(--paper-deep);
+    padding:6px 14px;
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:26px;
+  }
+  .plate b{color:var(--ink);letter-spacing:.14em;}
+  .toc{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule);}
+  .toc li{border-bottom:1px solid var(--rule);}
+  .toc a{
+    display:flex;align-items:baseline;gap:18px;
+    text-decoration:none;color:var(--ink);
+    padding:14px 6px;
+    transition:padding-left .18s ease,background .18s ease;
+  }
+  .toc a:hover,.toc a:focus-visible{
+    background:var(--card);
+    padding-left:20px;
+    outline:none;
+  }
+  .toc .callno{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--stamp);
+    letter-spacing:.06em;
+    white-space:nowrap;
+    min-width:132px;
+  }
+  .toc .tocname{font-family:var(--display);font-size:23px;line-height:1.1;}
+  .toc .leader{flex:1;border-bottom:1px dotted var(--rule);transform:translateY(-5px);}
+
+  /* ---------- Cards ---------- */
+  .cards{padding:40px 0 20px;}
+  .card{
+    background:var(--card);
+    border:1px solid var(--rule);
+    border-radius:2px;
+    padding:34px 40px 46px;
+    margin:0 0 30px;
+    position:relative;
+    box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 2px 10px rgba(42,37,30,.06);
+  }
+  .card::after{ /* rod hole */
+    content:"";
+    position:absolute;
+    left:50%;bottom:15px;
+    width:16px;height:16px;
+    transform:translateX(-50%);
+    border:1.5px solid var(--rule);
+    border-radius:50%;
+    background:var(--paper);
+  }
+  .cardhead{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:16px;
+    border-bottom:1.5px solid var(--ink);
+    padding-bottom:10px;margin-bottom:22px;
+  }
+  .cardhead .callno{
+    font-family:var(--mono);
+    font-size:13px;letter-spacing:.1em;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+  }
+  .cardhead .callno em{color:var(--stamp);font-style:normal;}
+  .cardhead .dot{
+    width:13px;height:13px;border-radius:50%;
+    border:1.5px solid var(--brass);
+    background:radial-gradient(circle at 35% 35%,var(--brass),#6d5824);
+    flex:none;
+  }
+  .card h2{
+    font-family:var(--display);
+    font-weight:400;
+    font-size:clamp(30px,5vw,42px);
+    line-height:1.04;
+    margin:0 0 4px;
+  }
+  .card h2 .no{color:var(--stamp);font-size:.62em;vertical-align:.12em;margin-right:.35em;}
+  .card p{margin:0 0 16px;}
+  .card p:last-of-type{margin-bottom:0;}
+  .lead{font-size:21px;}
+  .card em{color:var(--ink);}
+
+  /* checklists / lists */
+  .checks,.plain{list-style:none;margin:14px 0 0;padding:0;}
+  .checks li{
+    position:relative;padding:11px 0 11px 30px;
+    border-bottom:1px dotted var(--rule);
+  }
+  .checks li:last-child{border-bottom:none;}
+  .checks li::before{
+    content:"";position:absolute;left:2px;top:20px;
+    width:8px;height:8px;background:var(--brass);
+  }
+
+  .principles{list-style:none;margin:18px 0 0;padding:0;counter-reset:pr;}
+  .principles li{
+    position:relative;padding:12px 0 12px 46px;
+    border-bottom:1px solid var(--rule);
+    font-size:20px;
+  }
+  .principles li:last-child{border-bottom:none;}
+  .principles li::before{
+    counter-increment:pr;content:counter(pr,upper-roman);
+    position:absolute;left:0;top:12px;
+    font-family:var(--mono);color:var(--brass);font-weight:700;
+    font-size:15px;letter-spacing:.05em;
+  }
+
+  /* the spine — steps */
+  .step{
+    display:grid;grid-template-columns:64px 1fr;gap:22px;
+    padding:20px 0;
+    border-bottom:1px solid var(--rule);
+  }
+  .step:last-child{border-bottom:none;padding-bottom:4px;}
+  .step .num{
+    font-family:var(--mono);
+    font-weight:700;
+    font-size:15px;
+    color:var(--paper);
+    background:var(--green);
+    width:52px;height:52px;border-radius:50%;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    line-height:1;letter-spacing:.05em;
+  }
+  .step .num small{font-size:9px;letter-spacing:.18em;opacity:.75;margin-bottom:2px;}
+  .step h3{
+    font-family:var(--display);font-weight:400;
+    font-size:24px;line-height:1.12;margin:2px 0 6px;
+  }
+  .step p{font-size:18px;margin:0;color:var(--ink-soft);}
+
+  /* precedents */
+  .precedent{padding:18px 0;border-bottom:1px solid var(--rule);}
+  .precedent:last-of-type{border-bottom:none;}
+  .precedent h3{
+    font-family:var(--mono);font-weight:700;font-size:16px;
+    letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px;color:var(--ink);
+  }
+  .precedent .cost{color:var(--stamp);font-family:var(--mono);font-size:14px;}
+  .precedent .study{font-style:italic;color:var(--ink-soft);}
+
+  .figure{margin:26px 0 6px;text-align:center;color:var(--ink);}
+  .figure svg{width:min(280px,70%);height:auto;}
+  .figure figcaption{
+    font-family:var(--mono);font-size:12px;letter-spacing:.08em;
+    color:var(--ink-soft);text-transform:uppercase;margin-top:10px;
+  }
+  .note{
+    font-family:var(--mono);font-size:14px;line-height:1.6;
+    color:var(--ink-soft);
+    border-left:2px solid var(--brass);
+    padding:4px 0 4px 16px;margin-top:22px;
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    background:var(--green);color:#CFC6B0;
+    border-top:5px double var(--brass);
+    margin-top:24px;
+  }
+  footer .wrap{padding:44px 24px 52px;display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between;align-items:flex-start;}
+  .colophon{font-family:var(--mono);font-size:13px;line-height:1.9;letter-spacing:.04em;max-width:46ch;}
+  .colophon b{color:var(--paper);}
+  .dueslip{
+    border:1.5px solid var(--brass);
+    background:rgba(0,0,0,.12);
+    padding:14px 18px;min-width:180px;
+  }
+  .dueslip .h{
+    font-family:var(--mono);font-size:11px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--brass);
+    border-bottom:1px solid var(--green-line);padding-bottom:6px;margin-bottom:8px;
+  }
+  .dueslip .d{
+    font-family:var(--mono);font-size:14px;color:#CFC6B0;
+    padding:3px 0;border-bottom:1px dotted var(--green-line);
+  }
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease;}
+  .reveal.in{opacity:1;transform:none;}
+
+  @media(max-width:640px){
+    body{font-size:18px;}
+    .card{padding:26px 22px 42px;}
+    .cabinet{display:none;}
+    .toc a{flex-wrap:wrap;gap:6px 14px;}
+    .toc .leader{display:none;}
+    .stamp{top:auto;bottom:18px;right:20px;}
+    .step{grid-template-columns:48px 1fr;gap:16px;}
+    .step .num{width:44px;height:44px;font-size:14px;}
+    footer .wrap{flex-direction:column;}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="stamp">FILED<span>22 JUL 2026</span></div>
+  <svg class="cabinet" viewBox="0 0 260 220" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <rect x="10" y="8" width="240" height="204" rx="4"/>
+    <line x1="10" y1="8" x2="250" y2="8"/>
+    <!-- 4 cols x 5 rows of drawers -->
+    <g stroke-width="1.6">
+      <!-- rows -->
+      <line x1="10" y1="48.8" x2="250" y2="48.8"/>
+      <line x1="10" y1="89.6" x2="250" y2="89.6"/>
+      <line x1="10" y1="130.4" x2="250" y2="130.4"/>
+      <line x1="10" y1="171.2" x2="250" y2="171.2"/>
+      <!-- cols -->
+      <line x1="70" y1="8" x2="70" y2="212"/>
+      <line x1="130" y1="8" x2="130" y2="212"/>
+      <line x1="190" y1="8" x2="190" y2="212"/>
+    </g>
+    <!-- label slots + pulls, one representative set drawn on each drawer -->
+    <g class="slot" stroke="currentColor" stroke-width="1.4">
+      <!-- generate via repeated marks -->
+      <rect x="26" y="18" width="28" height="8"/><rect x="86" y="18" width="28" height="8"/><rect x="146" y="18" width="28" height="8"/><rect x="206" y="18" width="28" height="8"/>
+      <rect x="26" y="58.8" width="28" height="8"/><rect x="86" y="58.8" width="28" height="8"/><rect x="146" y="58.8" width="28" height="8"/><rect x="206" y="58.8" width="28" height="8"/>
+      <rect x="26" y="99.6" width="28" height="8"/><rect x="86" y="99.6" width="28" height="8"/><rect x="146" y="99.6" width="28" height="8"/><rect x="206" y="99.6" width="28" height="8"/>
+      <rect x="26" y="140.4" width="28" height="8"/><rect x="86" y="140.4" width="28" height="8"/><rect x="146" y="140.4" width="28" height="8"/><rect x="206" y="140.4" width="28" height="8"/>
+      <rect x="26" y="181.2" width="28" height="8"/><rect x="86" y="181.2" width="28" height="8"/><rect x="146" y="181.2" width="28" height="8"/><rect x="206" y="181.2" width="28" height="8"/>
+    </g>
+    <g class="pull" stroke="currentColor" stroke-width="1.6">
+      <circle cx="40" cy="36" r="3.4"/><circle cx="100" cy="36" r="3.4"/><circle cx="160" cy="36" r="3.4"/><circle cx="220" cy="36" r="3.4"/>
+      <circle cx="40" cy="76.8" r="3.4"/><circle cx="100" cy="76.8" r="3.4"/><circle cx="160" cy="76.8" r="3.4"/><circle cx="220" cy="76.8" r="3.4"/>
+      <circle cx="40" cy="117.6" r="3.4"/><circle cx="100" cy="117.6" r="3.4"/><circle cx="160" cy="117.6" r="3.4"/><circle cx="220" cy="117.6" r="3.4"/>
+      <circle cx="40" cy="158.4" r="3.4"/><circle cx="100" cy="158.4" r="3.4"/><circle cx="160" cy="158.4" r="3.4"/><circle cx="220" cy="158.4" r="3.4"/>
+      <circle cx="40" cy="199.2" r="3.4"/><circle cx="100" cy="199.2" r="3.4"/><circle cx="160" cy="199.2" r="3.4"/><circle cx="220" cy="199.2" r="3.4"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <p class="eyebrow">Reference Desk &middot; No. 001 &middot; Working Draft</p>
+    <h1>How to Start<br>a Program</h1>
+    <p class="deck">A practical guide for libraries, archives, and museums whose staff need to learn AI and put it to use in their work.</p>
+  </div>
+</header>
+
+<main>
+<section class="contents">
+  <div class="wrap">
+    <span class="plate"><b>Catalog</b> &middot; Contents &middot; Nine Cards</span>
+    <ul class="toc">
+      <li><a href="#c1"><span class="callno">REF 001 · Overview</span><span class="tocname">Start Here</span><span class="leader"></span></a></li>
+      <li><a href="#c2"><span class="callno">REF 002 · Readiness</span><span class="tocname">Is This for You?</span><span class="leader"></span></a></li>
+      <li><a href="#c3"><span class="callno">REF 003 · People</span><span class="tocname">Who You're Building For</span><span class="leader"></span></a></li>
+      <li><a href="#c4"><span class="callno">REF 004 · Principles</span><span class="tocname">Design Principles</span><span class="leader"></span></a></li>
+      <li><a href="#c5"><span class="callno">REF 005 · Shape</span><span class="tocname">The Model</span><span class="leader"></span></a></li>
+      <li><a href="#c6"><span class="callno">REF 006 · Method</span><span class="tocname">How to Start</span><span class="leader"></span></a></li>
+      <li><a href="#c7"><span class="callno">REF 007 · Cautions</span><span class="tocname">What Goes Wrong</span><span class="leader"></span></a></li>
+      <li><a href="#c8"><span class="callno">REF 008 · Precedents</span><span class="tocname">Programs to Learn From</span><span class="leader"></span></a></li>
+      <li><a href="#c9"><span class="callno">REF 009 · Materials</span><span class="tocname">Resources</span><span class="leader"></span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="cards">
+  <div class="wrap">
+
+    <!-- 1 -->
+    <article class="card reveal" id="c1">
+      <div class="cardhead"><span class="callno"><em>REF 001</em> · Overview</span><span class="dot"></span></div>
+      <h2><span class="no">1</span>Start Here</h2>
+      <p class="lead">This is a guide to starting a cohort-based program that helps staff at libraries, archives, and museums learn AI and put it to use in their work.</p>
+      <p>Cohort-based means a group moves through the program together, over a set period, rather than each person taking a course alone. People learn alongside peers, build real projects, and finish at the same time. The shared timeline is what makes it work.</p>
+      <p>It is written for institutions with talented staff, teams that rarely cross paths, and steady pressure to work in new ways. Libraries, archives, and museums sit squarely in that position: trusted, deeply skilled, and asked to take on new tools faster than most training can keep up with.</p>
+      <p>You will leave with a sequence to follow, not a curriculum to buy and not a course to sit through. Read it in order the first time. After that, pull the card you need.</p>
+    </article>
+
+    <!-- 2 -->
+    <article class="card reveal" id="c2">
+      <div class="cardhead"><span class="callno"><em>REF 002</em> · Readiness</span><span class="dot"></span></div>
+      <h2><span class="no">2</span>Is This for You?</h2>
+      <p>Before you plan anything, check three things. This is honest gatekeeping, meant to save you from starting on sand.</p>
+      <ul class="checks">
+        <li>You can name a few people, at any level, who genuinely want this to happen.</li>
+        <li>You have a believable path to a leader who will protect it while it finds its feet.</li>
+        <li>You are willing to run it more than once.</li>
+      </ul>
+      <p class="note">If you cannot check these yet, that is your first project. The rest of this guide still applies; you are simply earlier than Step 5.</p>
+    </article>
+
+    <!-- 3 -->
+    <article class="card reveal" id="c3">
+      <div class="cardhead"><span class="callno"><em>REF 003</em> · People</span><span class="dot"></span></div>
+      <h2><span class="no">3</span>Who You're Building For</h2>
+      <p>Three kinds of people carry a program like this. Recruit for the first where you can, and treat the order as a preference, not a rule.</p>
+      <ul class="principles">
+        <li>People who arrive with a project they already want to solve.</li>
+        <li>People with a habit of learning, who have joined programs before and finished them.</li>
+        <li>Mid-level staff who shape how the work actually gets done.</li>
+      </ul>
+      <p class="note">Recruit through interest, not through mandate. Start with the people already leaning in, and let them bring others.</p>
+    </article>
+
+    <!-- 4 -->
+    <article class="card reveal" id="c4">
+      <div class="cardhead"><span class="callno"><em>REF 004</em> · Principles</span><span class="dot"></span></div>
+      <h2><span class="no">4</span>Design Principles</h2>
+      <p>Four commitments. They should survive contact with your institution's constraints. If a plan breaks one of them, change the plan.</p>
+      <ul class="principles">
+        <li>Learn by doing. Lectures and fixed curricula do not stick.</li>
+        <li>Work with peers, across teams, and where you can, across institutions.</li>
+        <li>Make it safe to try things and be wrong.</li>
+        <li>Show the work. Learning that stays hidden does not spread.</li>
+      </ul>
+    </article>
+
+    <!-- 5 -->
+    <article class="card reveal" id="c5">
+      <div class="cardhead"><span class="callno"><em>REF 005</em> · Shape</span><span class="dot"></span></div>
+      <h2><span class="no">5</span>The Model</h2>
+      <p>One host organization runs it. A group of roughly two dozen people takes part, drawn from across departments and, where you can manage it, across institutions.</p>
+      <p>It runs a few months. Expect eight to twelve hours a week from each person. Meet in person some of the time and work on your own the rest. It ends with a real, relevant project, presented in the open.</p>
+      <figure class="figure">
+        <svg viewBox="0 0 200 130" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M14 20 L150 20 L186 20 L186 118 L14 118 Z" />
+          <path d="M150 20 L150 118" />
+          <path d="M150 20 L166 8 L186 8 L186 20" stroke-linejoin="round"/>
+          <g stroke-width="1.5">
+            <line x1="28" y1="40" x2="28" y2="98"/><line x1="42" y1="40" x2="42" y2="98"/>
+            <line x1="56" y1="40" x2="56" y2="98"/><line x1="70" y1="40" x2="70" y2="98"/>
+            <line x1="84" y1="40" x2="84" y2="98"/><line x1="98" y1="40" x2="98" y2="98"/>
+            <line x1="112" y1="40" x2="112" y2="98"/><line x1="126" y1="40" x2="126" y2="98"/>
+          </g>
+          <g stroke-width="1.5">
+            <rect x="24" y="46" width="8" height="6"/><rect x="52" y="60" width="8" height="6"/>
+            <rect x="80" y="52" width="8" height="6"/><rect x="108" y="70" width="8" height="6"/>
+            <rect x="38" y="78" width="8" height="6"/><rect x="94" y="84" width="8" height="6"/>
+          </g>
+        </svg>
+        <figcaption>Fig. i — A punch card. A tool an institution once had to learn.</figcaption>
+      </figure>
+    </article>
+
+    <!-- 6 -->
+    <article class="card reveal" id="c6">
+      <div class="cardhead"><span class="callno"><em>REF 006</em> · Method</span><span class="dot"></span></div>
+      <h2><span class="no">6</span>How to Start</h2>
+      <p>The spine of the whole thing. Nine steps, in order. The early ones are slower than they look and matter more than the rest.</p>
+      <div class="steps">
+        <div class="step"><div class="num"><small>STEP</small>1</div><div><h3>Find several champions and listen</h3><p>Identify a handful of genuinely interested people across levels, not one. Learn the real problems they face, and notice who wants to take part. You come out with evidence, a coalition, and a candidate pool.</p></div></div>
+        <div class="step"><div class="num"><small>STEP</small>2</div><div><h3>Take those problems to leadership</h3><p>Lead with the pain the institution already feels, carried by more than one voice. Make a specific ask: protected time, resources, and a person to own this.</p></div></div>
+        <div class="step"><div class="num"><small>STEP</small>3</div><div><h3>Name an internal owner</h3><p>Someone whose actual job is to make this succeed and run it, not a volunteer stretched across a day job. This is the most common point of quiet failure, so it gets its own step.</p></div></div>
+        <div class="step"><div class="num"><small>STEP</small>4</div><div><h3>Design the program, ideally with a partner</h3><p>Settle the shape before you recruit: length, weekly commitment, how groups form, what a finished project looks like. A partner who has run one before shortens the learning curve and keeps you from designing by committee.</p></div></div>
+        <div class="step"><div class="num"><small>STEP</small>5</div><div><h3>Recruit for fit</h3><p>Use the three profiles. Bias toward people who already have a project in mind.</p></div></div>
+        <div class="step"><div class="num"><small>STEP</small>6</div><div><h3>Scope the projects</h3><p>Real and relevant work, not hypotheticals. Clear whatever access each project needs early, while there is still time to unblock it.</p></div></div>
+        <div class="step"><div class="num"><small>STEP</small>7</div><div><h3>Run it</h3><p>Small groups across departments, applied work, light structure, and a regular habit of sharing what people are learning.</p></div></div>
+        <div class="step"><div class="num"><small>STEP</small>8</div><div><h3>Show the work</h3><p>A visible showcase inside the institution. This is what turns skeptics and earns the next run.</p></div></div>
+        <div class="step"><div class="num"><small>STEP</small>9</div><div><h3>Protect the second run</h3><p>Agree on what success looks like before you begin, so no one cuts the program on impatience before it can prove itself.</p></div></div>
+      </div>
+    </article>
+
+    <!-- 7 -->
+    <article class="card reveal" id="c7">
+      <div class="cardhead"><span class="callno"><em>REF 007</em> · Cautions</span><span class="dot"></span></div>
+      <h2><span class="no">7</span>What Goes Wrong</h2>
+      <p>Two failure modes account for most stalled programs. Name them out loud at the start so the room can watch for them.</p>
+      <div class="precedent">
+        <h3>Thin buy-in</h3>
+        <p>When neither staff nor leadership feels ownership, the program drifts and then stops. <span class="study">Fix: start with genuine champions, and make the work visible early and often.</span></p>
+      </div>
+      <div class="precedent">
+        <h3>Impatience</h3>
+        <p>Results take time. A program judged after a single run is cut before it can show what it does. <span class="study">Fix: agree on the measure of success in advance, and commit to more than one run.</span></p>
+      </div>
+    </article>
+
+    <!-- 8 -->
+    <article class="card reveal" id="c8">
+      <div class="cardhead"><span class="callno"><em>REF 008</em> · Precedents</span><span class="dot"></span></div>
+      <h2><span class="no">8</span>Programs to Learn From</h2>
+      <p>Not proof, and not outcomes to copy. These are places to study before you design your own.</p>
+      <div class="precedent">
+        <h3>Department of Education</h3>
+        <p>Started with interested people at any level, learned their real problems, and reached leadership through them. Made its own short, homemade learning notes. <span class="study">Study it for how a program grows from the ground up.</span></p>
+      </div>
+      <div class="precedent">
+        <h3>Partnership for Public Service</h3>
+        <p>Runs group-based leadership programs with a strong reputation and graduates who point to concrete results. <span class="study">Study it for group design and for what sustained investment looks like.</span></p>
+      </div>
+      <p class="note">Add your own as you find them. Look for programs in institutions like yours that introduced a new practice or tool and made it stick.</p>
+      <figure class="figure">
+        <svg viewBox="0 0 240 130" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="16" y="30" width="86" height="86" rx="3"/>
+          <rect x="138" y="30" width="86" height="86" rx="3"/>
+          <circle cx="42" cy="56" r="15"/><circle cx="42" cy="56" r="4"/>
+          <circle cx="76" cy="56" r="15"/><circle cx="76" cy="56" r="4"/>
+          <g stroke-width="1.5"><line x1="26" y1="86" x2="92" y2="86"/><line x1="26" y1="96" x2="92" y2="96"/><line x1="26" y1="106" x2="66" y2="106"/></g>
+          <g stroke-width="1.5">
+            <rect x="150" y="44" width="62" height="30"/>
+            <line x1="150" y1="54" x2="212" y2="54"/><line x1="150" y1="64" x2="212" y2="64"/>
+            <circle cx="158" cy="90" r="3"/><circle cx="172" cy="90" r="3"/><circle cx="186" cy="90" r="3"/><circle cx="200" cy="90" r="3"/>
+            <circle cx="158" cy="104" r="3"/><circle cx="172" cy="104" r="3"/><circle cx="186" cy="104" r="3"/><circle cx="200" cy="104" r="3"/>
+          </g>
+          <line x1="102" y1="73" x2="138" y2="73" stroke-width="1.5"/>
+        </svg>
+        <figcaption>Fig. ii — An early computer. Once new, then ordinary.</figcaption>
+      </figure>
+    </article>
+
+    <!-- 9 -->
+    <article class="card reveal" id="c9">
+      <div class="cardhead"><span class="callno"><em>REF 009</em> · Materials</span><span class="dot"></span></div>
+      <h2><span class="no">9</span>Resources</h2>
+      <p>The materials that make the steps repeatable. They do not exist in this drawer yet. Build them as you go, and file them for the next institution.</p>
+      <ul class="checks">
+        <li>A conversation guide for early listening sessions with champions.</li>
+        <li>A project scoping sheet, for turning an idea into scoped work.</li>
+        <li>A one-page learning note, made by participants for participants.</li>
+        <li>A readiness checklist, drawn from Card 2.</li>
+      </ul>
+    </article>
+
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="colophon">
+      <b>How to Start a Program.</b> A reference playbook, working draft.<br>
+      Set in Libre Caslon, Newsreader, and Courier Prime.<br>
+      Organized as a catalog: nine cards, read in order, pulled as needed.<br>
+      This is a draft. File your own cards behind it.
+    </div>
+    <div class="dueslip">
+      <div class="h">Date Due</div>
+      <div class="d">Champions found ______</div>
+      <div class="d">Leadership asked ______</div>
+      <div class="d">Owner named ______</div>
+      <div class="d">First run ______</div>
+      <div class="d">Second run ______</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var els=document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      els.forEach(function(e){e.classList.add('in');});return;
+    }
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+    },{threshold:.12});
+    els.forEach(function(e){io.observe(e);});
+  })();
+</script>
+</body>
+</html>
