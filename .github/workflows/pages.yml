@@ -3,7 +3,7 @@ name: Deploy static site to GitHub Pages
 on:
   push:
     branches:
-      - claude/github-pages-publish-dh53hi
+      - main
   workflow_dispatch:
 
 permissions:

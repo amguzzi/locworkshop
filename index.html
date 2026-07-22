@@ -292,6 +292,24 @@
     font-family:var(--mono);font-size:14px;color:#CFC6B0;
     padding:3px 0;border-bottom:1px dotted var(--green-line);
   }
+  .qrslip{
+    border:1.5px solid var(--brass);
+    background:rgba(0,0,0,.12);
+    padding:14px 18px 16px;text-align:center;
+  }
+  .qrslip .h{
+    font-family:var(--mono);font-size:11px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--brass);
+    border-bottom:1px solid var(--green-line);padding-bottom:6px;margin-bottom:12px;
+  }
+  .qrslip img{
+    display:block;width:140px;height:140px;margin:0 auto;
+    border:6px solid var(--paper);background:var(--paper);
+  }
+  .qrslip .qrcap{
+    font-family:var(--mono);font-size:12px;letter-spacing:.03em;
+    color:#CFC6B0;margin-top:10px;word-break:break-all;
+  }
 
   /* reveal */
   .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease;}
@@ -552,6 +570,13 @@
       <div class="d">Owner named ______</div>
       <div class="d">First run ______</div>
       <div class="d">Second run ______</div>
+    </div>
+    <div class="qrslip">
+      <div class="h">Scan to Open</div>
+      <a href="https://amguzzi.github.io/locworkshop/">
+        <img src="locworkshop-qr.png" alt="QR code linking to https://amguzzi.github.io/locworkshop/" width="140" height="140">
+      </a>
+      <div class="qrcap">amguzzi.github.io/locworkshop</div>
     </div>
   </div>
 </footer>
